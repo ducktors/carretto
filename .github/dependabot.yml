@@ -3,7 +3,12 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
+    groups:
+      weekly-actions:
+        applies-to: version-updates
+        patterns: ["*"]
     cooldown:
       default-days: 3
       semver-major-days: 7
@@ -11,13 +16,16 @@ updates:
       semver-patch-days: 3
     assignees:
       - "matteovivona"
-    reviewers:
-      - "matteovivona"
 
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+    groups:
+      weekly-npm:
+        applies-to: version-updates
+        patterns: ["*"]
     cooldown:
       default-days: 3
       semver-major-days: 7
@@ -25,43 +33,20 @@ updates:
       semver-patch-days: 3
     assignees:
       - "alemagio"
-    reviewers:
-      - "matteovivona"
 
   - package-ecosystem: npm
-    directory: /packages/http
+    directories:
+      - "/packages/http"
+      - "/packages/main-loader"
+      - "/packages/mongodb"
+      - "/packages/projection"
     schedule:
-      interval: daily
-    cooldown:
-      default-days: 3
-      semver-major-days: 7
-      semver-minor-days: 3
-      semver-patch-days: 3
-
-  - package-ecosystem: npm
-    directory: /packages/main-loader
-    schedule:
-      interval: daily
-    cooldown:
-      default-days: 3
-      semver-major-days: 7
-      semver-minor-days: 3
-      semver-patch-days: 3
-
-  - package-ecosystem: npm
-    directory: /packages/mongodb
-    schedule:
-      interval: daily
-    cooldown:
-      default-days: 3
-      semver-major-days: 7
-      semver-minor-days: 3
-      semver-patch-days: 3
-
-  - package-ecosystem: npm
-    directory: /packages/projection
-    schedule:
-      interval: daily
+      interval: "weekly"
+      day: "monday"
+    groups:
+      weekly-packages:
+        applies-to: version-updates
+        patterns: ["*"]
     cooldown:
       default-days: 3
       semver-major-days: 7
